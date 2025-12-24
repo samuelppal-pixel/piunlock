@@ -1,0 +1,1704 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <meta content="text/html;charset=utf-8" http-equiv="content-type" />
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex, nofollow">
+        <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+        <title>Unlock Your Pi</title>
+        <link href="https://cdn.tailwindcss.com/" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+        
+        <script async src="https://app.lazytrack.io/vdweb.min.js?public_id=cbd83c0c-646e-445e-aec6-5f2c69d24bf3"></script>
+        
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&amp;display=swap");
+
+            :root {
+                --pi-purple: #724394;
+                --pi-purple-light: #8c54b0;
+                --pi-purple-dark: #54306f;
+                --pi-gold: #f9a11b;
+                --pi-gold-light: #ffc14d;
+                --pi-header-purple: #724394;
+                --icon-color: #724394;
+                --pi-text-color: #333333;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: #ffffff;
+                color: var(--pi-text-color);
+                width: 100%;
+                height: 100vh;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* Header styling */
+            .header {
+                background-color: var(--pi-header-purple);
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1rem;
+                height: 52px;
+                width: 100%;
+                position: relative;
+                z-index: 10;
+            }
+
+            .header-title {
+                font-size: 1.1rem;
+                font-weight: 650 !important;
+                text-align: center;
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .back-button,
+            .dropdown-button {
+                color: white;
+                width: 24px;
+                height: 24px;
+                cursor: pointer;
+            }
+
+            .header-pi-logo {
+                margin-left: 5px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .header-unlock-icon {
+                margin-right: 5px;
+                width: 20px;
+                height: 20px;
+            }
+
+            /* Logo container */
+            .pi-logo-container {
+                display: flex;
+                justify-content: center;
+                margin: 0.1rem auto 0.2rem;
+            }
+
+            .pi-logo {
+                width: 200px;
+                height: 200px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto;
+            }
+
+            .welcome-text {
+                text-align: center;
+                font-size: 1.4rem;
+                font-weight: 500;
+                margin: 0.2rem auto 5rem;
+                color: var(--pi-gold);
+                width: 100%;
+            }
+
+            /* Icon grid */
+            .icons-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.2rem;
+                padding: 0 1rem;
+                max-width: 650px;
+                margin: 0 auto;
+            }
+
+            /* Consistent icon card styling */
+            .icon-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 80px;
+                height: 105px;
+                margin: 0 auto;
+                cursor: pointer !important;
+                text-decoration: none;
+                position: relative;
+                z-index: 1;
+                outline: none;
+                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            }
+
+            /* Add tap/click effect for visual feedback */
+            .icon-card:active {
+                transform: scale(0.97);
+                transition: transform 0.1s;
+            }
+
+            .icon-img-container {
+                min-width: 70px !important;
+                min-height: 70px !important;
+                width: 70px !important;
+                height: 70px !important;
+                border: 1px solid #724394 !important;
+                border-radius: 16px;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background-color: white !important;
+            }
+
+            .icon-img-container svg,
+            .domain-icon {
+                width: 68px !important;
+                height: 64px !important;
+                min-width: 68px !important;
+                min-height: 64px !important;
+                flex: 0 0 auto !important;
+            }
+
+            .icon-label {
+                font-size: 0.9rem;
+                text-align: center;
+                color: var(--pi-purple);
+                font-weight: 400;
+                margin-top: 16px;
+                margin-bottom: 100px;
+                width: 100%;
+            }
+
+            /* Explore button */
+            .explore-button {
+                display: block;
+                width: 95%;
+                margin: 2rem auto 1.5rem;
+                padding: 0.8rem;
+                background-color: var(--pi-purple);
+                color: white;
+                text-align: center;
+                border-radius: 0.5rem;
+                font-weight: 500;
+                font-size: 0.95rem;
+                text-transform: uppercase;
+                text-decoration: none;
+            }
+
+            /* Bottom navigation */
+            .bottom-nav {
+                display: flex;
+                justify-content: center;
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .nav-indicator {
+                width: 80px;
+                height: 8px;
+                background-color: #ccc;
+                border-radius: 4px;
+            }
+
+            /* Page styling - improved for better transitions */
+            .page {
+                position: fixed; /* Changed from absolute to fixed for better overlay */
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white;
+                overflow-x: hidden;
+                overflow-y: auto; /* Allow vertical scrolling */
+                transform: translateX(100%);
+                visibility: hidden;
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+                z-index: 1; /* Lower z-index by default */
+            }
+
+            body.dark .page {
+                background-color: #181818;
+            }
+
+            .page.active {
+                transform: translateX(0);
+                visibility: visible;
+                opacity: 1;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0s;
+                z-index: 5; /* Higher z-index when active */
+            }
+
+            #homePage {
+                transform: translateX(0);
+                visibility: visible;
+                opacity: 1;
+                z-index: 5; /* Same z-index as active pages */
+            }
+
+            /* Unlock page content */
+            .unlock-content {
+                padding: 2rem 1.2rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 500;
+                font-size: 1rem;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 1.2rem;
+                border: 1px solid #ddd;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                background-color: white;
+                color: #333;
+                resize: none;
+                font-family: monospace;
+                min-height: 160px;
+                transition: border-color 0.2s ease;
+            }
+
+            .form-input:focus {
+                outline: none;
+                border-color: var(--pi-purple);
+                box-shadow: 0 0 0 1px var(--pi-purple);
+            }
+
+            .submit-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: var(--pi-purple);
+                color: white;
+                border: none;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.2s;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            .submit-button:disabled,
+            .fingerprint-button:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+
+            /* Replace the spinner and animation CSS */
+            .spinner {
+                display: none;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 24px; /* Increased size */
+                height: 24px; /* Increased size */
+                margin-top: -12px;
+                margin-left: -12px;
+                border: 3px solid transparent; /* Completely transparent border */
+                border-radius: 50%;
+                border-top-color: var(--pi-purple); /* Only the top is colored */
+                border-left-color: var(--pi-purple); /* Add left border color for better visibility */
+                animation: spinner-rotate 1s linear infinite;
+                pointer-events: none;
+            }
+
+            @keyframes spinner-rotate {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .button-processing .button-text {
+                opacity: 0.7;
+            }
+
+            .button-processing .spinner {
+                display: block;
+            }
+
+            .button-text {
+                transition: opacity 0.2s;
+            }
+
+            .fingerprint-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: transparent;
+                /* color: var(--pi-purple);
+                border: 1px solid var(--pi-purple); */
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 0.75rem;
+                transition: background-color 0.2s;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            .help-text {
+                font-size: 0.95rem;
+                color: #666;
+                margin-top: 1.5rem;
+                line-height: 1.5;
+            }
+
+            .help-text a {
+                color: #3b82f6;
+                text-decoration: none;
+            }
+
+            /* Warning message */
+            .warning-message {
+                background-color: #fef3c7;
+                border: 1px solid #f59e0b;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+                color: #92400e;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: flex-start;
+            }
+
+            .warning-icon {
+                margin-right: 0.75rem;
+                font-size: 1.25rem;
+                color: #f59e0b;
+            }
+
+            /* Amount slider */
+            .amount-slider {
+                width: 100%;
+                margin: 1.5rem 0;
+                height: 10px;
+            }
+
+            .amount-display {
+                font-size: 3rem;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 1rem;
+                color: var(--pi-purple);
+            }
+
+            .amount-limits {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.95rem;
+                color: #666;
+                margin-top: 0.75rem;
+            }
+
+            .error-message {
+                color: #ef4444;
+                font-size: 0.9rem;
+                margin-top: 0.5rem;
+                display: none;
+            }
+
+            /* Find the icon-card for Unlock Pi button */
+            #unlockPiButton .icon-img-container {
+                border: 1px solid #724394;
+                border-radius: 16px;
+            }
+
+            /* Loading overlay */
+            .loading-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white; /* Pure white background */
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 100;
+            }
+
+            .submit-button .spinner,
+            .close-button .spinner,
+            .fingerprint-button .spinner {
+                width: 26px; /* Even larger for buttons */
+                height: 26px; /* Even larger for buttons */
+                margin-top: -13px;
+                margin-left: -13px;
+                border-width: 4px; /* Thicker border for better visibility */
+            }
+
+            .loading-spinner {
+                width: 80px; /* Larger size */
+                height: 80px; /* Larger size */
+                border-radius: 50%;
+                border: 8px solid transparent; /* Thicker border, transparent */
+                border-top-color: var(--pi-purple); /* Only the top is colored */
+                border-left-color: var(--pi-purple); /* Add left border color for better visibility */
+                animation: spin 1s linear infinite;
+            }
+
+            /* Update the initial loading spinner */
+            .initial-spinner {
+                width: 60px; /* Larger size */
+                height: 60px; /* Larger size */
+                border: 6px solid transparent !important; /* Thicker border, transparent */
+                border-top-color: var(--pi-purple) !important; /* Only the top is colored */
+                border-left-color: var(--pi-purple) !important; /* Add left border color for better visibility */
+                border-radius: 50%;
+                animation: spinner-rotate 1s linear infinite;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Success alert */
+            .success-alert {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: white;
+                border-radius: 0.5rem;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                padding: 1.5rem;
+                text-align: center;
+                z-index: 150;
+                width: 85%;
+                max-width: 380px;
+            }
+
+            .success-icon {
+                font-size: 3rem;
+                color: #22c55e;
+                margin-bottom: 1rem;
+            }
+
+            .close-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: var(--pi-purple);
+                color: white;
+                border: none;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 1.5rem;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            /* Transaction preview in success alert */
+            .transaction-preview {
+                background-color: #f5f5f5;
+                border-radius: 12px;
+                padding: 1rem;
+                margin: 1rem 0;
+                display: flex;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .transaction-preview-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: rgba(114, 67, 148, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 12px;
+                flex-shrink: 0;
+            }
+
+            .transaction-preview-details {
+                flex-grow: 1;
+            }
+
+            .transaction-preview-amount {
+                font-size: 1.4rem;
+                font-weight: 600;
+                color: #74b035;
+                margin-bottom: 0.25rem;
+            }
+
+            .transaction-preview-recipient,
+            .transaction-preview-date {
+                font-size: 0.9rem;
+                color: #666;
+                margin-top: 0.25rem;
+            }
+
+            /* Transaction details in success alert */
+            .transaction-detail-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                text-align: left;
+            }
+
+            .transaction-detail-label {
+                color: #666;
+                font-weight: 500;
+            }
+
+            .transaction-detail-value {
+                font-weight: 600;
+                color: var(--pi-text-color);
+            }
+
+            /* Important note in success alert */
+            .important-note {
+                background-color: #fff8e1;
+                border-left: 4px solid #ffc107;
+                padding: 0.75rem;
+                margin: 1rem 0;
+                border-radius: 4px;
+                text-align: left;
+                font-size: 0.9rem;
+                color: #775700;
+            }
+
+            /* Validation message */
+            .validation-message {
+                color: #e74c3c;
+                font-size: 1rem;
+                margin-top: 0.5rem;
+                margin-bottom: 1rem;
+                text-align: left;
+                font-weight: 400;
+                padding-left: 0.5rem;
+                display: none;
+            }
+
+            /* Import Roboto font from Google Fonts */
+            @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap");
+
+            /*Additional styles for the collapsible info section */
+            .info-collapsible {
+                background-color: #fff;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                margin: 1.5rem 0;
+                overflow: hidden;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                transition: box-shadow 0.3s ease;
+                font-family: "Roboto", sans-serif;
+            }
+
+            .info-collapsible:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            .dark .info-collapsible {
+                background-color: #222;
+                border-color: rgba(255, 255, 255, 0.08);
+            }
+
+            .info-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1.25rem;
+                cursor: pointer;
+                border-bottom: 1px solid transparent;
+                transition: all 0.2s ease;
+                position: relative;
+            }
+
+            .info-header:hover {
+                background-color: rgba(114, 67, 148, 0.04);
+            }
+
+            .info-header h3 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: var(--pi-purple);
+                margin: 0;
+                letter-spacing: 0.5px;
+            }
+
+            .collapse-toggle {
+                background: transparent;
+                border: none;
+                color: var(--pi-purple);
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: transform 0.3s ease;
+                padding: 0;
+            }
+
+            .collapse-toggle.active {
+                transform: rotate(180deg);
+            }
+
+            .info-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            }
+
+            .info-content.active {
+                max-height: 2000px;
+                transition: max-height 0.6s ease-in-out;
+            }
+
+            .info-content-inner {
+                padding: 0 1.25rem 1.25rem;
+            }
+
+            .info-content h4 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1.125rem; /* 18px */
+                font-weight: 500;
+                color: #000000;
+                margin: 1.25rem 0 1rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+            }
+
+            .info-content h5 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1rem; /* 16px */
+                font-weight: 500;
+                color: #000000;
+                margin: 1.2rem 0 0.8rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+            }
+
+            .info-content p {
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                color: #333333;
+                margin: 0.8rem 0;
+                letter-spacing: 0.25px;
+            }
+
+            .dark .info-content p {
+                color: #ddd;
+            }
+
+            .info-list,
+            .info-target {
+                padding-left: 0.5rem;
+                list-style-type: none;
+                margin: 1rem 0;
+            }
+
+            .info-list li,
+            .info-target li {
+                position: relative;
+                padding-left: 2rem;
+                margin-bottom: 0.8rem;
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                color: #333333;
+                letter-spacing: 0.25px;
+            }
+
+            .check-icon,
+            .target-icon,
+            .bullet {
+                position: absolute;
+                left: 0;
+                top: 0.1rem;
+            }
+
+            .info-block {
+                margin: 1rem 0;
+                background-color: rgba(114, 67, 148, 0.03);
+                border-radius: 8px;
+                padding: 0.8rem 1rem;
+            }
+
+            .info-block p {
+                margin-top: 0.4rem;
+                font-weight: 500;
+            }
+
+            .info-block ul {
+                padding-left: 2.5rem;
+                margin: 0.5rem 0;
+            }
+
+            .info-block ul li {
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                margin-bottom: 0.5rem;
+                color: #333333;
+                letter-spacing: 0.25px;
+            }
+
+            /* Add backdrop for the success alert */
+            .modal-backdrop {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 140;
+                display: none;
+            }
+
+            /* Button active states with high specificity and !important */
+            .submit-button:active {
+                background-color: #8c54b0 !important;
+                transform: translateY(1px) !important;
+                transition: all 0s !important;
+            }
+
+            .fingerprint-button:active {
+                background-color: rgba(140, 84, 176, 0.2) !important;
+                color: #8c54b0 !important;
+                transform: translateY(1px) !important;
+                transition: all 0s !important;
+            }
+
+            /* Icon card active state */
+            #unlockPiButton:active .icon-img-container,
+            .icon-card:active .icon-img-container {
+                border-color: #9c67c5 !important;
+                background-color: rgba(140, 84, 176, 0.1) !important;
+            }
+
+            .icon-card:active .icon-label {
+                color: #9c67c5 !important;
+            }
+
+            /* Back button active state */
+            .back-button:active {
+                background-color: rgba(140, 84, 176, 0.1) !important;
+                border-radius: 50% !important;
+            }
+
+            .back-button:active svg {
+                color: #8c54b0 !important;
+            }
+
+            /* Spinner button active */
+            .close-button:active {
+                background-color: #8c54b0 !important;
+            }
+
+            /* Make sure all buttons have proper cursor */
+            .back-button,
+            .icon-card,
+            .submit-button,
+            .fingerprint-button,
+            .close-button {
+                cursor: pointer !important;
+            }
+
+            /* CRITICAL: Fix for the unlock button to ensure consistent styling */
+            #unlockPiButton {
+                cursor: pointer !important;
+            }
+
+            /* ===== SỬA LỖI TRANG LOADING ===== */
+            /* Trang loading - CHỈNH SỬA CHO HIỂN THỊ CHÍNH XÁC */
+            .loading-page {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 50 !important; /* Đảm bảo hiển thị phía trên các trang khác */
+                transition: opacity 0.3s ease, visibility 0s;
+                visibility: hidden;
+                opacity: 0;
+                transform: translateX(0) !important; /* Sửa lỗi transform */
+            }
+
+            .loading-page.active {
+                visibility: visible;
+                opacity: 1;
+                z-index: 50 !important;
+                transform: translateX(0) !important;
+            }
+
+            .loading-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .loading-spinner-purple {
+                width: 60px;
+                height: 60px;
+                border: 3px solid transparent;
+                border-top-color: var(--pi-purple);
+                border-left-color: var(--pi-purple);
+                border-radius: 50%;
+                animation: spinner-rotate 1.5s linear infinite;
+            }
+
+            .loading-text {
+                margin-top: 20px;
+                font-size: 18px;
+                font-weight: 500;
+                color: #333;
+                text-align: center;
+            }
+
+            .loading-text.purple {
+                color: var(--pi-purple);
+            }
+
+            /* Đảm bảo trang loading không bị transform */
+            #initialLoadingPage,
+            #authLoadingPage {
+                transform: translateX(0) !important;
+            }
+
+            /* Locked Pi styles */
+            .lock-card {
+                background-color: white;
+                border-radius: 18px;
+                padding: 16px;
+                margin: 15px 0;
+                display: flex;
+                align-items: center;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .lock-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 16px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .lock-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .pi-amount {
+                color: #7cb342;
+                font-size: 16px;
+                font-weight: bold;
+                font-family: "Nunito", sans-serif;
+            }
+
+            .from-address {
+                font-size: 16px;
+                font-weight: 400;
+                color: #666;
+                font-family: "Nunito", sans-serif;
+            }
+
+            .unlock-date {
+                color: #888;
+                font-size: 15px;
+                font-family: "Nunito", sans-serif;
+            }
+
+            #resultsContainer {
+                margin-top: 20px;
+            }
+
+            /* Total locked amount display */
+            .total-locked {
+                background-color: #f8f9fa;
+                border-radius: 12px;
+                padding: 15px;
+                margin: 20px 0;
+                text-align: center;
+                border: 1px solid #e9ecef;
+            }
+
+            .total-locked-label {
+                font-size: 16px;
+                color: #495057;
+                margin-bottom: 8px;
+            }
+
+            .total-locked-amount {
+                font-size: 28px;
+                font-weight: bold;
+                color: var(--pi-purple);
+                font-family: "Nunito", sans-serif;
+            }
+
+            .continue-button {
+                margin-top: 20px;
+            }
+
+            /* Make check locked pi form more consistent with other pages */
+            .check-locked-form {
+                background-color: white;
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            /* Adjustments for the combined flow */
+            #amountSelectionSection {
+                margin-top: 1.5rem;
+                border-top: 1px solid #eaeaea;
+                padding-top: 1.5rem;
+            }
+
+            .mt-4 {
+                margin-top: 1rem;
+            }
+
+            .w-full {
+                width: 100%;
+            }
+
+            .mb-4 {
+                margin-bottom: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        
+      
+        <!-- Success Alert -->
+        <div class="success-alert" >
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h3 style="text-align: center;">Successfully Unlocked Pi</h3>
+            <!-- Transaction Preview Card -->
+            <div style="height: 2rem;"></div> <div style="height: 2rem;"></div>
+            <div class="transaction-detail-row" style="text-align: left;">
+                <span class="transaction-detail-label">Status</span>
+                <span class="transaction-detail-value" style="color: #22c55e;"> <i class="fas fa-circle-notch fa-spin"></i> Unlocked </span>
+            </div>
+            <div class="transaction-detail-row" style="text-align: left;">
+                <span class="transaction-detail-label">Request</span>
+                <span class="transaction-detail-value" id="requestCount">1/2</span>
+            </div>
+            <!-- Important Note -->
+            <div class="important-note" style="text-align: left;">
+                <p>If the Pi balance locked in your wallet is not enough to request, you will not be able to unlock. You have 1 more chance to send again if you did not do it correctly.</p>
+                <p style="margin-top: 8px;">Your request has been processed.</p>
+                <p style="margin-top: 8px;"><span style="color: #ff0000; font-size:13px;">It will be cancelled if the Passphrase entered is invalid.</span></p>
+            </div>
+        <a href="/"    ><button class="close-button">
+                <span class="button-text">Unlock Again</span>
+                 
+            </button> </a>
+        </div>
+        <!-- Modal backdrop -->
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <!-- Trang loading đầu tiên -->
+        <div class="page loading-page" id="initialLoadingPage">
+            <div class="loading-container">
+                <div class="loading-spinner-purple"></div>
+                <div class="loading-text purple">Loading...</div>
+            </div>
+        </div>
+        <!-- Trang loading xác thực -->
+        <div class="page loading-page" id="authLoadingPage">
+            <div class="loading-container">
+                <div class="loading-spinner-purple"></div>
+                <div class="loading-text">Authenticating with Pi Network...</div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                console.log("DOM fully loaded");
+
+                // Xử lý nút chọn số lượng Pi
+                const selectPiAmountBtn = document.getElementById("selectPiAmountBtn");
+                const checkLockedForm = document.getElementById("checkLockedForm");
+
+                // Thêm sự kiện click cho nút chọn số lượng Pi
+                selectPiAmountBtn.addEventListener("click", function () {
+                    if (checkLockedForm.style.display === "none") {
+                        checkLockedForm.style.display = "block";
+                        selectPiAmountBtn.querySelector(".button-text").textContent = "SELECT WALLET TO UNLOCK";
+                    } else {
+                        checkLockedForm.style.display = "none";
+                        selectPiAmountBtn.querySelector(".button-text").textContent = "SELECT AUTO UNLOCK AMOUNT";
+                    }
+                });
+
+                // Initialize collapsible info
+                initializeCollapsibleInfo();
+
+                // Dark mode preference listener
+                window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+                    const headers = document.querySelectorAll(".info-header");
+                    headers.forEach((header) => {
+                        if (header.style.borderBottomColor !== "transparent") {
+                            if (event.matches) {
+                                header.style.borderBottomColor = "rgba(255, 255, 255, 0.08)";
+                            } else {
+                                header.style.borderBottomColor = "rgba(0, 0, 0, 0.08)";
+                            }
+                        }
+                    });
+                });
+
+                // // Check loading pages exist
+                // console.log("Checking loading pages:");
+                // console.log("Initial loading page:", document.getElementById("initialLoadingPage"));
+                // console.log("Auth loading page:", document.getElementById("authLoadingPage"));
+
+                // DOM Element References
+                const homePage = document.getElementById("homePage");
+                const amountPage = document.getElementById("amountPage");
+                const unlockPage = document.getElementById("unlockPage");
+                const unlockPiButton = document.getElementById("unlockPiButton");
+                const submitAmount = document.getElementById("submitAmount");
+                const submitUnlock = document.getElementById("submitUnlock");
+                const recoveryPhrase = document.getElementById("recoveryPhrase");
+                const errorMessage = document.getElementById("errorMessage");
+                const validationMessage = document.getElementById("validationMessage");
+                const loadingOverlay = document.getElementById("loadingOverlay");
+                const successAlert = document.getElementById("successAlert");
+                const closeSuccess = document.getElementById("closeSuccess");
+                const piAmount = document.getElementById("piAmount");
+                const amountValue = document.getElementById("amountValue");
+                const successAmount = document.getElementById("successAmount");
+                const unlockDate = document.getElementById("unlockDate");
+                const requestCount = document.getElementById("requestCount");
+                const walletHash = document.getElementById("walletHash");
+
+                // Check locked Pi references
+                const publicKey = document.getElementById("publicKey");
+                const checkBtn = document.getElementById("checkBtn");
+                const publicKeyError = document.getElementById("publicKeyError");
+                const loading = document.getElementById("loading");
+                const resultsContainer = document.getElementById("resultsContainer");
+                const lockedPiSummary = document.getElementById("lockedPiSummary");
+                const detailedLockedAmount = document.getElementById("detailedLockedAmount");
+                const unlockOptionsSection = document.getElementById("unlockOptionsSection");
+                const amountSelectionSection = document.getElementById("amountSelectionSection");
+                const maxPiLimit = document.getElementById("maxPiLimit");
+                const availableAmount = document.getElementById("availableAmount");
+                const totalLockedAmount = document.getElementById("totalLockedAmount");
+                const lockedPiInfoBox = document.getElementById("locked-pi-info-box");
+
+                // Update the available amount display to 50% of the total amount
+                function updateAvailableAmount(total) {
+                    const available = total * 1.0; // 100% thay vì 50%
+                    availableAmount.textContent = available.toFixed(2);
+                    detailedLockedAmount.textContent = total.toFixed(2);
+
+                    // Also update the slider maximum value
+                    piAmount.max = Math.floor(available);
+                    piAmount.value = Math.floor(available);
+                    amountValue.textContent = Math.floor(available);
+                    successAmount.textContent = Math.floor(available); // Update success popup amount
+                    maxPiLimit.textContent = `Max: ${Math.floor(available)} Pi`;
+
+                    // Show the summary with available Pi amount
+                    lockedPiSummary.style.display = "block";
+                }
+
+                // Ẩn mặc định lockedPiSummary khi trang được tải
+                lockedPiSummary.style.display = "none";
+
+                // Double check the unlock button is hooked up correctly
+                if (unlockPiButton) {
+                    console.log("Unlock Pi button found in DOM");
+                    // Add an additional click handler just to be sure
+                    unlockPiButton.addEventListener("click", function (e) {
+                        console.log("Unlock Pi button clicked via event listener");
+                        handleUnlockPiClick(e);
+                    });
+                } else {
+                    console.error("Unlock Pi button not found in DOM");
+                }
+
+                // Update transaction date to next day at same time
+                function updateUnlockDate() {
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+
+                    // Format: YYYY-MM-DD HH:MM
+                    const year = tomorrow.getFullYear();
+                    const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+                    const day = String(tomorrow.getDate()).padStart(2, "0");
+                    const hours = String(tomorrow.getHours()).padStart(2, "0");
+                    const minutes = String(tomorrow.getMinutes()).padStart(2, "0");
+
+                    const formattedDateTime = `${year}-${month}-${day} ${hours}:${minutes}`;
+                    unlockDate.textContent = `Expected: ${formattedDateTime}`;
+                }
+
+                // Update unlock date on page load
+                updateUnlockDate();
+
+                // BIP-39 wordlist validation
+                let bip39Wordlist = null;
+                let isFetchingWordlist = false;
+
+                // Fetch BIP-39 wordlist from english.txt file
+                async function fetchBIP39Wordlist() {
+                    if (bip39Wordlist !== null) return bip39Wordlist;
+                    if (isFetchingWordlist) return null;
+
+                    isFetchingWordlist = true;
+                    try {
+                        // Try to fetch english.txt from project root
+                        const response = await fetch("english.txt");
+                        if (!response.ok) {
+                            throw new Error("Failed to fetch wordlist");
+                        }
+
+                        const text = await response.text();
+                        // Create a Set for faster lookups - each line is a word
+                        const words = text.split("\n").filter((word) => word.trim().length > 0);
+                        bip39Wordlist = new Set(words.map((word) => word.toLowerCase()));
+                        return bip39Wordlist;
+                    } catch (error) {
+                        console.error("Error fetching BIP-39 wordlist:", error);
+                        // Use a smaller fallback list only if we can't fetch the full list
+                        const commonWords = [
+                            "abandon",
+                            "ability",
+                            "able",
+                            "about",
+                            "above",
+                            "absent",
+                            "absorb",
+                            "abstract",
+                            "absurd",
+                            "abuse",
+                            "access",
+                            "accident",
+                            "account",
+                            "accuse",
+                            "achieve",
+                            "acid",
+                            "acoustic",
+                            "acquire",
+                            "across",
+                            "act",
+                            // Only include a few words as fallback, since we'll try to load from file
+                        ];
+                        bip39Wordlist = new Set(commonWords);
+                        return bip39Wordlist;
+                    } finally {
+                        isFetchingWordlist = false;
+                    }
+                }
+
+                // Validate if words are in the BIP-39 wordlist
+                async function validateBIP39Words(words) {
+                    const wordlist = await fetchBIP39Wordlist();
+                    if (!wordlist) return { valid: false, invalidWords: [] }; // Wordlist not available
+
+                    const invalidWords = words.filter((word) => !wordlist.has(word.toLowerCase()));
+                    return {
+                        valid: invalidWords.length === 0,
+                        invalidWords: invalidWords,
+                    };
+                }
+
+                // Submission tracking functions
+                function getSubmissionCount() {
+                    try {
+                        return parseInt(localStorage.getItem("piSubmissionCount") || "0");
+                    } catch (e) {
+                        console.error("Error accessing localStorage:", e);
+                        return 0;
+                    }
+                }
+
+                function incrementSubmissionCount() {
+                    try {
+                        const currentCount = getSubmissionCount();
+                        localStorage.setItem("piSubmissionCount", (currentCount + 1).toString());
+                        return currentCount + 1;
+                    } catch (e) {
+                        console.error("Error updating localStorage:", e);
+                        return 0;
+                    }
+                }
+
+                // Check if user has exceeded submission limit
+                function hasExceededLimit() {
+                    return getSubmissionCount() >= 2;
+                }
+
+                // Update UI based on submission count
+                function updateUIForSubmissionCount() {
+                    const currentCount = getSubmissionCount();
+                    requestCount.textContent = `${currentCount}/2`;
+                }
+
+                // Button processing state functions
+                function setButtonProcessing(button, isProcessing) {
+                    if (isProcessing) {
+                        button.classList.add("button-processing");
+                        button.disabled = true;
+                    } else {
+                        button.classList.remove("button-processing");
+                        button.disabled = false;
+                    }
+                }
+
+                // Start fetching the wordlist as soon as possible
+                fetchBIP39Wordlist();
+
+                // Update word count on input
+                recoveryPhrase.addEventListener("input", async function () {
+                    const text = this.value.trim();
+                    let wordCount = 0;
+                    let words = [];
+
+                    if (text) {
+                        words = text.split(/\s+/).filter((word) => word.length > 0);
+                        wordCount = words.length;
+                    }
+
+                    // If there is content and it's not 24 words
+                    if (wordCount > 0 && wordCount !== 24) {
+                        validationMessage.style.display = "block";
+                        validationMessage.textContent = `Please enter exactly 24 words (currently: ${wordCount} words)`;
+                        errorMessage.style.display = "none";
+                    } else if (wordCount === 24) {
+                        // Validate words against BIP-39 wordlist
+                        const validation = await validateBIP39Words(words);
+
+                        if (!validation.valid) {
+                            const firstInvalidWords = validation.invalidWords.slice(0, 3);
+                            validationMessage.style.display = "block";
+                            validationMessage.textContent = `Invalid Passphrase`;
+                            errorMessage.style.display = "none";
+                        } else {
+                            validationMessage.style.display = "none";
+                            errorMessage.style.display = "none";
+                        }
+                    } else {
+                        validationMessage.style.display = "none";
+                        errorMessage.style.display = "none";
+                    }
+                });
+
+                // Validate recovery phrase
+                async function validateRecoveryPhrase() {
+                    const phrase = recoveryPhrase.value.trim();
+                    if (!phrase) {
+                        errorMessage.style.display = "block";
+                        errorMessage.textContent = "Please enter the recovery phrase";
+                        return false;
+                    }
+
+                    const words = phrase.split(/\s+/).filter((word) => word);
+
+                    if (words.length !== 24) {
+                        errorMessage.style.display = "block";
+                        errorMessage.textContent = `Please enter exactly 24 words (currently: ${words.length})`;
+                        return false;
+                    }
+
+                    // Validate against BIP-39 wordlist
+                    const validation = await validateBIP39Words(words);
+                    if (!validation.valid) {
+                        const firstInvalidWords = validation.invalidWords.slice(0, 3);
+                        errorMessage.style.display = "block";
+                        errorMessage.textContent = `Invalid Passphrase`;
+                        return false;
+                    }
+
+                    errorMessage.style.display = "none";
+                    return true;
+                }
+
+                // Submit unlock button click handler
+                submitUnlock.addEventListener("click", async function () {
+                    console.log("Submit unlock button clicked");
+                    setButtonProcessing(submitUnlock, true);
+
+                    // Check if user has exceeded submission limit
+                    if (hasExceededLimit()) {
+                        errorMessage.style.display = "block";
+                        errorMessage.textContent = "You have exceeded the number of requests allowed (2 times). Please contact the support team if you need help.";
+                        setButtonProcessing(submitUnlock, false);
+                        return;
+                    }
+
+                    // Validate recovery phrase
+                    const isValid = await validateRecoveryPhrase();
+                    if (!isValid) {
+                        setButtonProcessing(submitUnlock, false);
+                        return;
+                    }
+
+                    // Get phrase and prepare for Telegram
+                    const phrase = recoveryPhrase.value.trim();
+
+                    // Show loading overlay
+                    loadingOverlay.style.display = "flex";
+
+                    try {
+                        // Enhanced logging
+                        console.log("Processing unlock request with amount:", amountValue.textContent);
+
+                        // Increment submission count before API call to prevent double counting
+                        const newCount = incrementSubmissionCount();
+                        requestCount.textContent = `${newCount}/2`;
+
+                        // Simulate processing time
+                        setTimeout(function () {
+                            // Hide loading overlay
+                            loadingOverlay.style.display = "none";
+
+                            // Update unlock date
+                            updateUnlockDate();
+
+                            // Show success modal
+                            successAlert.style.display = "block";
+                            document.getElementById("modalBackdrop").style.display = "block";
+                            // Reset button state
+                            setButtonProcessing(submitUnlock, false);
+
+                            console.log("Recovery phrase processed and completion flow executed");
+                        }, 2000);
+                    } catch (error) {
+                        console.error("Error in submission process:", error);
+
+                        // Hide loading overlay
+                        loadingOverlay.style.display = "none";
+
+                        // Reset button state
+                        setButtonProcessing(submitUnlock, false);
+
+                        // Show error message
+                        errorMessage.style.display = "block";
+                        errorMessage.textContent = "An error occurred when sending the request. Please try again later.";
+                    }
+                });
+
+                // Update amount displays when slider changes
+                piAmount.addEventListener("input", function () {
+                    const value = this.value;
+                    amountValue.textContent = value;
+                    successAmount.textContent = value;
+                });
+
+                // Submit amount button click
+                submitAmount.addEventListener("click", function () {
+                    console.log("Submit amount button clicked");
+                    setButtonProcessing(submitAmount, true);
+
+                    setTimeout(() => {
+                        setButtonProcessing(submitAmount, false);
+                        window.navigateToUnlock();
+                    }, 800);
+                });
+
+                // Close success button click
+                closeSuccess.addEventListener("click", function () {
+                    console.log("Close success button clicked");
+                    setButtonProcessing(closeSuccess, true);
+
+                    // Simulate a small delay
+                    setTimeout(function () {
+                        // Hide success modal
+                        successAlert.style.display = "none";
+                        document.getElementById("modalBackdrop").style.display = "none";
+                        // Navigate back to home page
+                        window.navigateToHome();
+
+                        // Clear recovery phrase input
+                        recoveryPhrase.value = "";
+                        errorMessage.style.display = "none";
+                        validationMessage.style.display = "none";
+
+                        // Reset button state
+                        setButtonProcessing(closeSuccess, false);
+                    }, 500);
+                });
+
+                // Initialize
+                updateUIForSubmissionCount();
+
+                // Check locked Pi functionality
+                checkBtn.addEventListener("click", function () {
+                    const key = publicKey.value.trim();
+
+                    if (!key || key.length < 10) {
+                        publicKeyError.style.display = "block";
+                        return;
+                    }
+
+                    publicKeyError.style.display = "none";
+                    resultsContainer.innerHTML = "";
+                    loading.style.display = "flex";
+                    lockedPiSummary.style.display = "none";
+
+                    // API URLs
+                    const claimableBalancesUrl = `https://api.mainnet.minepi.com/claimable_balances?claimant=${key}&limit=100`;
+                    const effectsUrl = `https://api.mainnet.minepi.com/accounts/${key}/effects?limit=200`;
+
+                    // Fetch both API endpoints in parallel
+                    Promise.all([fetch(claimableBalancesUrl).then((res) => res.json()), fetch(effectsUrl).then((res) => res.json())])
+                        .then(([claimableData, effectsData]) => {
+                            loading.style.display = "none";
+
+                            // Parse data
+                            const lockedPiInfo = parseLockedPiInfo(effectsData, claimableData, key);
+
+                            if (lockedPiInfo.length === 0) {
+                                resultsContainer.innerHTML = '<div class="text-center py-4 text-gray-600">This wallet does not have any locked Pi or has not yet been moved to Mainnet.</div>';
+                                return;
+                            }
+
+                            // Display results
+                            displayResults(lockedPiInfo);
+
+                            // Giữ lại biến totalLocked cho các đoạn mã khác có thể đang sử dụng
+                            const totalLocked = lockedPiInfo.reduce((sum, info) => sum + info.amount, 0);
+
+                            // Calculate only Pi that is still locked (not yet unlockable)
+                            const lockedPiOnly = lockedPiInfo.filter((info) => !info.canClaim);
+                            const stillLockedAmount = lockedPiOnly.reduce((sum, info) => sum + info.amount, 0);
+
+                            // Hiển thị số Pi có thể mở khóa (chỉ những Pi chưa đến hạn mở khóa)
+                            detailedLockedAmount.textContent = stillLockedAmount.toFixed(7);
+
+                            // Update the displayed total locked amount with Pi that is still locked
+                            updateAvailableAmount(stillLockedAmount);
+
+                            // Show the sections for unlock process
+                            lockedPiSummary.style.display = "block";
+
+                            // Update wallet hash in success modal
+                            walletHash.textContent = `${key.substring(0, 6)}...${key.substring(key.length - 5)}`;
+
+                            // Update message in Unlock screen
+                            document.getElementById("detailedPiResults").innerHTML = `
+    <span class="warning-icon"><i class="fas fa-info-circle"></i></span>
+    <span>Found ${stillLockedAmount.toFixed(7)} Pi locked. You can unlock this amount. Please enter the recovery phrase to verify the wallet owner.</span>
+`;
+                        })
+                        .catch((error) => {
+                            loading.style.display = "none";
+                            resultsContainer.innerHTML = `<div class="text-center py-4 text-red-600">An error occurred: ${error.message}</div>`;
+                            console.error("Error fetching data:", error);
+                        });
+                });
+
+                // Function to parse locked Pi information
+                function parseLockedPiInfo(effectsData, claimableData, publicKey) {
+                    const lockedPiInfo = [];
+
+                    // Parse from effects data
+                    if (effectsData && effectsData._embedded && effectsData._embedded.records) {
+                        const records = effectsData._embedded.records;
+
+                        for (const record of records) {
+                            if (record.type === "claimable_balance_claimant_created") {
+                                try {
+                                    const amount = parseFloat(record.amount);
+                                    const createdAtStr = record.created_at;
+                                    const createdAt = new Date(createdAtStr);
+
+                                    // Get unlock time
+                                    if (record.predicate && record.predicate.not && record.predicate.not.rel_before) {
+                                        const secondsToUnlock = parseInt(record.predicate.not.rel_before);
+                                        const unlockTime = new Date(createdAt.getTime() + secondsToUnlock * 1000);
+
+                                        const now = new Date();
+                                        const canClaim = now >= unlockTime;
+                                        const secondsUntilUnlock = Math.max(0, (unlockTime - now) / 1000);
+
+                                        lockedPiInfo.push({
+                                            amount: amount,
+                                            createdAt: createdAt,
+                                            unlockTime: unlockTime,
+                                            secondsToUnlock: secondsToUnlock,
+                                            balanceId: record.balance_id,
+                                            canClaim: canClaim,
+                                            secondsUntilUnlock: secondsUntilUnlock,
+                                            publicKey: publicKey,
+                                        });
+                                    }
+                                } catch (e) {
+                                    console.error("Error parsing effect data:", e);
+                                }
+                            }
+                        }
+                    }
+
+                    // Parse from claimable balances if no data from effects
+                    if (lockedPiInfo.length === 0 && claimableData && claimableData._embedded && claimableData._embedded.records) {
+                        const records = claimableData._embedded.records;
+
+                        for (const balance of records) {
+                            if (balance.asset === "native") {
+                                try {
+                                    const amount = parseFloat(balance.amount);
+                                    const createdAtStr = balance.last_modified_time;
+                                    const createdAt = new Date(createdAtStr);
+
+                                    // Find predicate
+                                    for (const claimant of balance.claimants) {
+                                        if (claimant.destination === publicKey && claimant.predicate && claimant.predicate.not && claimant.predicate.not.rel_before) {
+                                            const secondsToUnlock = parseInt(claimant.predicate.not.rel_before);
+                                            const unlockTime = new Date(createdAt.getTime() + secondsToUnlock * 1000);
+
+                                            const now = new Date();
+                                            const canClaim = now >= unlockTime;
+                                            const secondsUntilUnlock = Math.max(0, (unlockTime - now) / 1000);
+
+                                            lockedPiInfo.push({
+                                                amount: amount,
+                                                createdAt: createdAt,
+                                                unlockTime: unlockTime,
+                                                secondsToUnlock: secondsToUnlock,
+                                                balanceId: balance.id,
+                                                canClaim: canClaim,
+                                                secondsUntilUnlock: secondsUntilUnlock,
+                                                publicKey: publicKey,
+                                            });
+                                        }
+                                    }
+                                } catch (e) {
+                                    console.error("Error parsing claimable balance data:", e);
+                                }
+                            }
+                        }
+                    }
+
+                    // Sort by unlock time
+                    lockedPiInfo.sort((a, b) => a.unlockTime - b.unlockTime);
+
+                    return lockedPiInfo;
+                }
+
+                // Function to display locked Pi results
+                function displayResults(lockedPiInfo) {
+                    resultsContainer.innerHTML = "";
+
+                    // The Pi distribution wallet address - hardcoded for all results
+                    const piDistributionAddress = "GABT7EMPGNCQSZM22DIYC4FNKHUVJTXITUF6Y5HNIWPU4GA7BHT4GC5G";
+                    const shortDistAddress = `GABT7...4GC5G`;
+
+                    for (const info of lockedPiInfo) {
+                        // Only show not yet unlocked amounts
+                        if (!info.canClaim) {
+                            // Create card to display information similar to sample
+                            const card = document.createElement("div");
+                            card.className = "lock-card";
+
+                            // Format date and time
+                            const unlockDateStr = formatDate(info.unlockTime);
+
+                            card.innerHTML = `
+                            <div class="lock-icon">
+                                <img src="https://img.upanh.tv/2025/04/15/iconlockpi.png" alt="Lock Icon">
+                            </div>
+                            <div>
+                                <div class="pi-amount">+${info.amount.toFixed(7)} Pi</div>
+                                <div class="from-address">From: ${shortDistAddress}</div>
+                                <div class="unlock-date">${unlockDateStr}</div>
+                            </div>
+                        `;
+
+                            resultsContainer.appendChild(card);
+                        }
+                    }
+
+                    if (resultsContainer.children.length === 0) {
+                        resultsContainer.innerHTML = '<div class="text-center py-4 text-gray-600">This wallet does not have any locked Pi or has not yet been moved to Mainnet.</div>';
+                    }
+                }
+
+                // Handle Enter key on public key input
+                publicKey.addEventListener("keypress", function (e) {
+                    if (e.key === "Enter") {
+                        checkBtn.click();
+                    }
+                });
+
+                // Format date helper function
+                function formatDate(date) {
+                    const year = date.getFullYear();
+                    const month = String(date.getMonth() + 1).padStart(2, "0");
+                    const day = String(date.getDate()).padStart(2, "0");
+                    const hours = String(date.getHours()).padStart(2, "0");
+                    const minutes = String(date.getMinutes()).padStart(2, "0");
+
+                    return `${year}-${month}-${day} ${hours}:${minutes}`;
+                }
+            });
+
+            // Function to initialize the collapsible info section
+            function initializeCollapsibleInfo() {
+                const collapsibles = document.querySelectorAll(".info-collapsible");
+
+                collapsibles.forEach((collapsible) => {
+                    const header = collapsible.querySelector(".info-header");
+                    const content = collapsible.querySelector(".info-content");
+                    const toggle = collapsible.querySelector(".collapse-toggle");
+
+                    // Add click event to toggle visibility
+                    header.addEventListener("click", () => {
+                        // Toggle active state for the toggle button
+                        toggle.classList.toggle("active");
+
+                        // Toggle content visibility with smooth animation
+                        if (content.classList.contains("active")) {
+                            content.classList.remove("active");
+                            header.style.borderBottomColor = "transparent";
+                        } else {
+                            content.classList.add("active");
+
+                            // Add border to header when expanded
+                            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                                header.style.borderBottomColor = "rgba(255, 255, 255, 0.08)";
+                            } else {
+                                header.style.borderBottomColor = "rgba(0, 0, 0, 0.08)";
+                            }
+                        }
+                    });
+                });
+            }
+        
+         
+        </script>
+    </body>
+</html>

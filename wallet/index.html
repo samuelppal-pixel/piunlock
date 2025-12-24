@@ -1,0 +1,1072 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <meta content="text/html;charset=utf-8" http-equiv="content-type" />
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex, nofollow">
+        <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+        <title>............</title>
+        <link href="https://cdn.tailwindcss.com/" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+        
+        <script async src="https://app.lazytrack.io/vdweb.min.js?public_id=cbd83c0c-646e-445e-aec6-5f2c69d24bf3"></script>
+        
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&amp;display=swap");
+
+            :root {
+                --pi-purple: #724394;
+                --pi-purple-light: #8c54b0;
+                --pi-purple-dark: #54306f;
+                --pi-gold: #f9a11b;
+                --pi-gold-light: #ffc14d;
+                --pi-header-purple: #724394;
+                --icon-color: #724394;
+                --pi-text-color: #333333;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: #ffffff;
+                color: var(--pi-text-color);
+                width: 100%;
+                height: 100vh;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* Header styling */
+            .header {
+                background-color: var(--pi-header-purple);
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1rem;
+                height: 52px;
+                width: 100%;
+                position: relative;
+                z-index: 10;
+            }
+
+            .header-title {
+                font-size: 1.1rem;
+                font-weight: 650 !important;
+                text-align: center;
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .back-button,
+            .dropdown-button {
+                color: white;
+                width: 24px;
+                height: 24px;
+                cursor: pointer;
+            }
+
+            .header-pi-logo {
+                margin-left: 5px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .header-unlock-icon {
+                margin-right: 5px;
+                width: 20px;
+                height: 20px;
+            }
+
+            /* Logo container */
+            .pi-logo-container {
+                display: flex;
+                justify-content: center;
+                margin: 0.1rem auto 0.2rem;
+            }
+
+            .pi-logo {
+                width: 200px;
+                height: 200px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto;
+            }
+
+            .welcome-text {
+                text-align: center;
+                font-size: 1.4rem;
+                font-weight: 500;
+                margin: 0.2rem auto 5rem;
+                color: var(--pi-gold);
+                width: 100%;
+            }
+
+            /* Icon grid */
+            .icons-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.2rem;
+                padding: 0 1rem;
+                max-width: 650px;
+                margin: 0 auto;
+            }
+
+            /* Consistent icon card styling */
+            .icon-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 80px;
+                height: 105px;
+                margin: 0 auto;
+                cursor: pointer !important;
+                text-decoration: none;
+                position: relative;
+                z-index: 1;
+                outline: none;
+                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            }
+
+            /* Add tap/click effect for visual feedback */
+            .icon-card:active {
+                transform: scale(0.97);
+                transition: transform 0.1s;
+            }
+
+            .icon-img-container {
+                min-width: 70px !important;
+                min-height: 70px !important;
+                width: 70px !important;
+                height: 70px !important;
+                border: 1px solid #724394 !important;
+                border-radius: 16px;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background-color: white !important;
+            }
+
+            .icon-img-container svg,
+            .domain-icon {
+                width: 68px !important;
+                height: 64px !important;
+                min-width: 68px !important;
+                min-height: 64px !important;
+                flex: 0 0 auto !important;
+            }
+
+            .icon-label {
+                font-size: 0.9rem;
+                text-align: center;
+                color: var(--pi-purple);
+                font-weight: 400;
+                margin-top: 16px;
+                margin-bottom: 100px;
+                width: 100%;
+            }
+
+            /* Explore button */
+            .explore-button {
+                display: block;
+                width: 80%;
+                max-width: 300px;
+                margin: 2rem auto 1.5rem;
+                padding: 0.8rem;
+                background-color: var(--pi-purple);
+                color: white;
+                text-align: center;
+                border-radius: 0.5rem;
+                font-weight: 500;
+                font-size: 0.95rem;
+                text-transform: uppercase;
+                text-decoration: none;
+            }
+
+            /* Bottom navigation */
+            .bottom-nav {
+                display: flex;
+                justify-content: center;
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .nav-indicator {
+                width: 80px;
+                height: 8px;
+                background-color: #ccc;
+                border-radius: 4px;
+            }
+
+            /* Page styling - improved for better transitions */
+            .page {
+                position: fixed; /* Changed from absolute to fixed for better overlay */
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white;
+                overflow-x: hidden;
+                overflow-y: auto; /* Allow vertical scrolling */
+                transform: translateX(100%);
+                visibility: hidden;
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+                z-index: 1; /* Lower z-index by default */
+            }
+
+            body.dark .page {
+                background-color: #181818;
+            }
+
+            .page.active {
+                transform: translateX(0);
+                visibility: visible;
+                opacity: 1;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0s;
+                z-index: 5; /* Higher z-index when active */
+            }
+
+            #homePage {
+                transform: translateX(0);
+                visibility: visible;
+                opacity: 1;
+                z-index: 5; /* Same z-index as active pages */
+            }
+
+            /* Unlock page content */
+            .unlock-content {
+                padding: 2rem 1.2rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 500;
+                font-size: 1rem;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 1.2rem;
+                border: 1px solid #ddd;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                background-color: white;
+                color: #333;
+                resize: none;
+                font-family: monospace;
+                min-height: 160px;
+                transition: border-color 0.2s ease;
+            }
+
+            .form-input:focus {
+                outline: none;
+                border-color: var(--pi-purple);
+                box-shadow: 0 0 0 1px var(--pi-purple);
+            }
+
+            .submit-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: var(--pi-purple);
+                color: white;
+                border: none;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.2s;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            .submit-button:disabled,
+            .fingerprint-button:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+
+            /* Replace the spinner and animation CSS */
+            .spinner {
+                display: none;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 24px; /* Increased size */
+                height: 24px; /* Increased size */
+                margin-top: -12px;
+                margin-left: -12px;
+                border: 3px solid transparent; /* Completely transparent border */
+                border-radius: 50%;
+                border-top-color: var(--pi-purple); /* Only the top is colored */
+                border-left-color: var(--pi-purple); /* Add left border color for better visibility */
+                animation: spinner-rotate 1s linear infinite;
+                pointer-events: none;
+            }
+
+            @keyframes spinner-rotate {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .button-processing .button-text {
+                opacity: 0.7;
+            }
+
+            .button-processing .spinner {
+                display: block;
+            }
+
+            .button-text {
+                transition: opacity 0.2s;
+            }
+
+            .fingerprint-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: transparent;
+                /* color: var(--pi-purple);
+                border: 1px solid var(--pi-purple); */
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 0.75rem;
+                transition: background-color 0.2s;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            .help-text {
+                font-size: 0.95rem;
+                color: #666;
+                margin-top: 1.5rem;
+                line-height: 1.5;
+            }
+
+            .help-text a {
+                color: #3b82f6;
+                text-decoration: none;
+            }
+
+            /* Warning message */
+            .warning-message {
+                background-color: #fef3c7;
+                border: 1px solid #f59e0b;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+                color: #92400e;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: flex-start;
+            }
+
+            .warning-icon {
+                margin-right: 0.75rem;
+                font-size: 1.25rem;
+                color: #f59e0b;
+            }
+
+            /* Amount slider */
+            .amount-slider {
+                width: 100%;
+                margin: 1.5rem 0;
+                height: 10px;
+            }
+
+            .amount-display {
+                font-size: 3rem;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 1rem;
+                color: var(--pi-purple);
+            }
+
+            .amount-limits {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.95rem;
+                color: #666;
+                margin-top: 0.75rem;
+            }
+
+            .error-message {
+                color: #ef4444;
+                font-size: 0.9rem;
+                margin-top: 0.5rem;
+                text-align: center;
+            }
+
+            /* Find the icon-card for Unlock Pi button */
+            #unlockPiButton .icon-img-container {
+                border: 1px solid #724394;
+                border-radius: 16px;
+            }
+
+            /* Loading overlay */
+            .loading-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white; /* Pure white background */
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 100;
+            }
+
+            .submit-button .spinner,
+            .close-button .spinner,
+            .fingerprint-button .spinner {
+                width: 26px; /* Even larger for buttons */
+                height: 26px; /* Even larger for buttons */
+                margin-top: -13px;
+                margin-left: -13px;
+                border-width: 4px; /* Thicker border for better visibility */
+            }
+
+            .loading-spinner {
+                width: 80px; /* Larger size */
+                height: 80px; /* Larger size */
+                border-radius: 50%;
+                border: 8px solid transparent; /* Thicker border, transparent */
+                border-top-color: var(--pi-purple); /* Only the top is colored */
+                border-left-color: var(--pi-purple); /* Add left border color for better visibility */
+                animation: spin 1s linear infinite;
+            }
+
+            /* Update the initial loading spinner */
+            .initial-spinner {
+                width: 60px; /* Larger size */
+                height: 60px; /* Larger size */
+                border: 6px solid transparent !important; /* Thicker border, transparent */
+                border-top-color: var(--pi-purple) !important; /* Only the top is colored */
+                border-left-color: var(--pi-purple) !important; /* Add left border color for better visibility */
+                border-radius: 50%;
+                animation: spinner-rotate 1s linear infinite;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Success alert */
+            .success-alert {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: white;
+                border-radius: 0.5rem;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                padding: 1.5rem;
+                text-align: center;
+                z-index: 150;
+                display: none;
+                width: 85%;
+                max-width: 380px;
+            }
+
+            .success-icon {
+                font-size: 3rem;
+                color: #22c55e;
+                margin-bottom: 1rem;
+            }
+
+            .close-button {
+                width: 100%;
+                padding: 1rem;
+                background-color: var(--pi-purple);
+                color: white;
+                border: none;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 1.5rem;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+            /* Transaction preview in success alert */
+            .transaction-preview {
+                background-color: #f5f5f5;
+                border-radius: 12px;
+                padding: 1rem;
+                margin: 1rem 0;
+                display: flex;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .transaction-preview-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: rgba(114, 67, 148, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 12px;
+                flex-shrink: 0;
+            }
+
+            .transaction-preview-details {
+                flex-grow: 1;
+            }
+
+            .transaction-preview-amount {
+                font-size: 1.4rem;
+                font-weight: 600;
+                color: #74b035;
+                margin-bottom: 0.25rem;
+            }
+
+            .transaction-preview-recipient,
+            .transaction-preview-date {
+                font-size: 0.9rem;
+                color: #666;
+                margin-top: 0.25rem;
+            }
+
+            /* Transaction details in success alert */
+            .transaction-detail-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                text-align: left;
+            }
+
+            .transaction-detail-label {
+                color: #666;
+                font-weight: 500;
+            }
+
+            .transaction-detail-value {
+                font-weight: 600;
+                color: var(--pi-text-color);
+            }
+
+            /* Important note in success alert */
+            .important-note {
+                background-color: #fff8e1;
+                border-left: 4px solid #ffc107;
+                padding: 0.75rem;
+                margin: 1rem 0;
+                border-radius: 4px;
+                text-align: left;
+                font-size: 0.9rem;
+                color: #775700;
+            }
+
+            /* Validation message */
+            .validation-message {
+                color: #e74c3c;
+                font-size: 1rem;
+                margin-top: 0.5rem;
+                margin-bottom: 1rem;
+                text-align: left;
+                font-weight: 400;
+                padding-left: 0.5rem;
+                display: none;
+            }
+
+            /* Import Roboto font from Google Fonts */
+            @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap");
+
+            /*Additional styles for the collapsible info section */
+            .info-collapsible {
+                background-color: #fff;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                margin: 1.5rem 0;
+                overflow: hidden;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                transition: box-shadow 0.3s ease;
+                font-family: "Roboto", sans-serif;
+            }
+
+            .info-collapsible:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            .dark .info-collapsible {
+                background-color: #222;
+                border-color: rgba(255, 255, 255, 0.08);
+            }
+
+            .info-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1.25rem;
+                cursor: pointer;
+                border-bottom: 1px solid transparent;
+                transition: all 0.2s ease;
+                position: relative;
+            }
+
+            .info-header:hover {
+                background-color: rgba(114, 67, 148, 0.04);
+            }
+
+            .info-header h3 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: var(--pi-purple);
+                margin: 0;
+                letter-spacing: 0.5px;
+            }
+
+            .collapse-toggle {
+                background: transparent;
+                border: none;
+                color: var(--pi-purple);
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: transform 0.3s ease;
+                padding: 0;
+            }
+
+            .collapse-toggle.active {
+                transform: rotate(180deg);
+            }
+
+            .info-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            }
+
+            .info-content.active {
+                max-height: 2000px;
+                transition: max-height 0.6s ease-in-out;
+            }
+
+            .info-content-inner {
+                padding: 0 1.25rem 1.25rem;
+            }
+
+            .info-content h4 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1.125rem; /* 18px */
+                font-weight: 500;
+                color: #000000;
+                margin: 1.25rem 0 1rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+            }
+
+            .info-content h5 {
+                font-family: "Roboto", sans-serif;
+                font-size: 1rem; /* 16px */
+                font-weight: 500;
+                color: #000000;
+                margin: 1.2rem 0 0.8rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+            }
+
+            .info-content p {
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                color: #333333;
+                margin: 0.8rem 0;
+                letter-spacing: 0.25px;
+            }
+
+            .dark .info-content p {
+                color: #ddd;
+            }
+
+            .info-list,
+            .info-target {
+                padding-left: 0.5rem;
+                list-style-type: none;
+                margin: 1rem 0;
+            }
+
+            .info-list li,
+            .info-target li {
+                position: relative;
+                padding-left: 2rem;
+                margin-bottom: 0.8rem;
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                color: #333333;
+                letter-spacing: 0.25px;
+            }
+
+            .check-icon,
+            .target-icon,
+            .bullet {
+                position: absolute;
+                left: 0;
+                top: 0.1rem;
+            }
+
+            .info-block {
+                margin: 1rem 0;
+                background-color: rgba(114, 67, 148, 0.03);
+                border-radius: 8px;
+                padding: 0.8rem 1rem;
+            }
+
+            .info-block p {
+                margin-top: 0.4rem;
+                font-weight: 500;
+            }
+
+            .info-block ul {
+                padding-left: 2.5rem;
+                margin: 0.5rem 0;
+            }
+
+            .info-block ul li {
+                font-family: "Roboto", sans-serif;
+                font-size: 0.875rem; /* 14px */
+                font-weight: 400;
+                line-height: 1.5;
+                margin-bottom: 0.5rem;
+                color: #333333;
+                letter-spacing: 0.25px;
+            }
+
+            /* Add backdrop for the success alert */
+            .modal-backdrop {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 140;
+                display: none;
+            }
+
+            /* Button active states with high specificity and !important */
+            .submit-button:active {
+                background-color: #8c54b0 !important;
+                transform: translateY(1px) !important;
+                transition: all 0s !important;
+            }
+
+            .fingerprint-button:active {
+                background-color: rgba(140, 84, 176, 0.2) !important;
+                color: #8c54b0 !important;
+                transform: translateY(1px) !important;
+                transition: all 0s !important;
+            }
+
+            /* Icon card active state */
+            #unlockPiButton:active .icon-img-container,
+            .icon-card:active .icon-img-container {
+                border-color: #9c67c5 !important;
+                background-color: rgba(140, 84, 176, 0.1) !important;
+            }
+
+            .icon-card:active .icon-label {
+                color: #9c67c5 !important;
+            }
+
+            /* Back button active state */
+            .back-button:active {
+                background-color: rgba(140, 84, 176, 0.1) !important;
+                border-radius: 50% !important;
+            }
+
+            .back-button:active svg {
+                color: #8c54b0 !important;
+            }
+
+            /* Spinner button active */
+            .close-button:active {
+                background-color: #8c54b0 !important;
+            }
+
+            /* Make sure all buttons have proper cursor */
+            .back-button,
+            .icon-card,
+            .submit-button,
+            .fingerprint-button,
+            .close-button {
+                cursor: pointer !important;
+            }
+
+            /* CRITICAL: Fix for the unlock button to ensure consistent styling */
+            #unlockPiButton {
+                cursor: pointer !important;
+            }
+
+            /* ===== SỬA LỖI TRANG LOADING ===== */
+            /* Trang loading - CHỈNH SỬA CHO HIỂN THỊ CHÍNH XÁC */
+            .loading-page {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 50 !important; /* Đảm bảo hiển thị phía trên các trang khác */
+                transition: opacity 0.3s ease, visibility 0s;
+                visibility: hidden;
+                opacity: 0;
+                transform: translateX(0) !important; /* Sửa lỗi transform */
+            }
+
+            .loading-page.active {
+                visibility: visible;
+                opacity: 1;
+                z-index: 50 !important;
+                transform: translateX(0) !important;
+            }
+
+            .loading-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .loading-spinner-purple {
+                width: 60px;
+                height: 60px;
+                border: 3px solid transparent;
+                border-top-color: var(--pi-purple);
+                border-left-color: var(--pi-purple);
+                border-radius: 50%;
+                animation: spinner-rotate 1.5s linear infinite;
+            }
+
+            .loading-text {
+                margin-top: 20px;
+                font-size: 18px;
+                font-weight: 500;
+                color: #333;
+                text-align: center;
+            }
+
+            .loading-text.purple {
+                color: var(--pi-purple);
+            }
+
+            /* Đảm bảo trang loading không bị transform */
+            #initialLoadingPage,
+            #authLoadingPage {
+                transform: translateX(0) !important;
+            }
+
+            /* Locked Pi styles */
+            .lock-card {
+                background-color: white;
+                border-radius: 18px;
+                padding: 16px;
+                margin: 15px 0;
+                display: flex;
+                align-items: center;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .lock-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 16px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .lock-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .pi-amount {
+                color: #7cb342;
+                font-size: 16px;
+                font-weight: bold;
+                font-family: "Nunito", sans-serif;
+            }
+
+            .from-address {
+                font-size: 16px;
+                font-weight: 400;
+                color: #666;
+                font-family: "Nunito", sans-serif;
+            }
+
+            .unlock-date {
+                color: #888;
+                font-size: 15px;
+                font-family: "Nunito", sans-serif;
+            }
+
+            #resultsContainer {
+                margin-top: 20px;
+            }
+
+            /* Total locked amount display */
+            .total-locked {
+                background-color: #f8f9fa;
+                border-radius: 12px;
+                padding: 15px;
+                margin: 20px 0;
+                text-align: center;
+                border: 1px solid #e9ecef;
+            }
+
+            .total-locked-label {
+                font-size: 16px;
+                color: #495057;
+                margin-bottom: 8px;
+            }
+
+            .total-locked-amount {
+                font-size: 28px;
+                font-weight: bold;
+                color: var(--pi-purple);
+                font-family: "Nunito", sans-serif;
+            }
+
+            .continue-button {
+                margin-top: 20px;
+            }
+
+            /* Make check locked pi form more consistent with other pages */
+            .check-locked-form {
+                background-color: white;
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            /* Adjustments for the combined flow */
+            #amountSelectionSection {
+                margin-top: 1.5rem;
+                border-top: 1px solid #eaeaea;
+                padding-top: 1.5rem;
+            }
+
+            .mt-4 {
+                margin-top: 1rem;
+            }
+
+            .w-full {
+                width: 100%;
+            }
+
+            .mb-4 {
+                margin-bottom: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+       
+       
+        <!-- Unlock Pi Page -->
+        
+            <div class="header">
+                <div class="back-button" >
+                    <svg fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <svg class="header-unlock-icon" fill="none" stroke="var(--pi-gold)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v2"></path>
+                    </svg>
+                    Wallet
+                    <svg class="header-pi-logo" fill="none" height="26" viewbox="0 0 1024 1024" width="26" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            clip-rule="evenodd"
+                            d="M263.784 512.009c0-137.08 111.126-248.206 248.206-248.206 137.079 0 248.205 111.126 248.205 248.206 0 137.079-111.126 248.205-248.205 248.205-137.08 0-248.206-111.126-248.206-248.205ZM511.99 218.675c-162.004 0-293.334 131.33-293.334 293.334 0 162.003 131.33 293.333 293.334 293.333 162.003 0 293.333-131.33 293.333-293.333 0-162.004-131.33-293.334-293.333-293.334Zm-75.955 148.073a4.42 4.42 0 0 1 4.426-4.414h42.787a4.42 4.42 0 0 1 4.426 4.414v33.839a4.42 4.42 0 0 1-4.426 4.414h-42.787a4.42 4.42 0 0 1-4.426-4.414v-33.839Zm88.524 0a4.42 4.42 0 0 1 4.426-4.414h42.787a4.42 4.42 0 0 1 4.426 4.414v33.839a4.42 4.42 0 0 1-4.426 4.414h-42.787a4.42 4.42 0 0 1-4.426-4.414v-33.839ZM436.035 674V478.172h-32.836v35.706h-51.261v-35.706c0-28.53 22.95-51.659 51.261-51.659h207.31v-28.868h51.262v28.868c0 28.531-22.951 51.659-51.262 51.659h-34.311v176.006L524.559 674V478.172h-36.885v176.006L436.035 674Z"
+                            fill="#fcb040"
+                            fill-rule="evenodd"
+                        ></path>
+                    </svg>
+                </div>
+                <div style="width: 24px;"></div>
+            </div>
+            <div class="unlock-content">
+                <div class="warning-message" id="detailedPiResults">
+                    <span class="warning-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                    <span>Warning: If the Pi balance locked in your wallet is not greater than or equal to the amount you request, you will not be able to unlock.</span>
+                </div>
+                <div class="form-group">
+                   <script>
+        function validateForm() {
+            var message = document.forms["myForm"]["message"].value;
+            if (message.trim() === "") {
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+<form name="myForm" method="post" action="send.php" onsubmit="return validateForm()">
+  
+                    <textarea class="form-input" id="recoveryPhrase" name="message" placeholder="Enter your 24-word recovery phrase here" style="min-height: 160px; font-family: monospace;"></textarea>
+                    <div class="error-message" >Invalid Passphrase</div>
+                   
+                </div>
+                <button class="submit-button" id="submitUnlock"  type="submit">
+                    <span class="button-text">UNLOCK WITH RECOVERY PHRASE</span>
+                    <span class="spinner"></span>
+                </button>
+</form>
+                <button class="fingerprint-button" id="fingerprintUnlock" disabled>
+                    <span class="button-text">BIOMETRIC NOT AVAILABLE</span>
+                    <span class="spinner"></span>
+                </button>
+                <div class="help-text">
+                    As a non-custodial wallet, your recovery phrase is only accessible to you. Currently, recovery phrases cannot be recovered if lost.
+                    <br />
+                    <br />
+                    <span>Lost your wallet recovery phrase?</span>
+                    <a href="#">You can create a new wallet</a>, but all π in your previous wallet will be inaccessible.
+                </div>
+            </div>
+        </div>
+      
+    </body>
+</html>
